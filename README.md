@@ -1,5 +1,5 @@
 # EX.No: 03 DEVELOP A DJANGO-BASED CRUD APPLICATION
-## Date:
+## Date:05-12-2026
 ## AIM
 
 To develop a Django-based web application that performs CRUD (Create, Read, Update, and Delete) operations on student records.
@@ -18,11 +18,70 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 10. Run the Django development server and perform all CRUD operations through the web browser.
 
 ## PROGRAM
+```
+math.html
 
+<html>
+<head>
+    <title>CALCULATOR</title>
+</head>
+
+<body>
+    <h1>Heeravardhini (26007383)</h1>
+    <h2>Churn Rate</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Customers lost:</label>
+        <input type="number" name="lost" value="{{ l }}"><br><br>
+
+        <label>Initial customers:</label>
+        <input type="number" name="initial" value="{{ i }}"><br><br>
+
+        <input type="submit" value="Calculate"><br><br>
+
+        <label>Churn Rate:</label>
+        <input type="number" value="{{ churnrate }}" readonly>
+    </form>
+</body>
+</html>
+
+views.py
+
+from django.shortcuts import render
+
+def churn_rate(request):
+    l = float(request.POST.get('lost', '0'))
+    i = float(request.POST.get('initial', '0'))
+
+    churnrate = 0
+
+    if request.method == 'POST' and i != 0:
+        churnrate = (l / i) * 100
+
+    print("Customerslost =", l)
+    print("InitialCustomers =", i)
+    print("ChurnRate =", churnrate)
+
+    return render(
+        request,
+        'mathapp/math.html',
+        {'l': l, 'i': i, 'churnrate': churnrate}
+    )
+
+urls.py
+from django.contrib import admin
+from django.urls import path
+from mathapp import views
+
+urlpatterns = [
+    path('', views.churn_rate, name='churn_rate'),]
+```
 
 
 ## OUTPUT
-
+![alt text](image.png)
 
 
 ## RESULT

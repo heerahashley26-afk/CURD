@@ -1,0 +1,26 @@
+
+<html>
+<head>
+    <title>CALCULATOR</title>
+</head>
+
+<body>
+    <h1>Heeravardhini (26007383)</h1>
+    <h2>Churn Rate</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Customers lost:</label>
+        <input type="number" name="lost" value="{{ l }}"><br><br>
+
+        <label>Initial customers:</label>
+        <input type="number" name="initial" value="{{ i }}"><br><br>
+
+        <input type="submit" value="Calculate"><br><br>
+
+        <label>Churn Rate:</label>
+        <input type="number" value="{{ churnrate }}" readonly>
+    </form>
+</body>
+</html>
